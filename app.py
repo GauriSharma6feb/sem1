@@ -230,6 +230,7 @@ def interview_page():
 @app.errorhandler(404)
 def not_found(_error):
     return error_page("That page does not exist. Use the menu to go to a section.", 404)
+hello
 
 
 if __name__ == "__main__":
