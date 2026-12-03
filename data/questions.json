@@ -17,7 +17,7 @@
  {"id":"apt16","category":"aptitude","question":"A rectangle has length 15 cm and width 8 cm. What is its perimeter?","options":["23 cm","46 cm","60 cm","120 cm"],"answer":1},
  {"id":"apt17","category":"aptitude","question":"If CAT is coded as 24 (C=3, A=1, T=20), what is DOG coded as?","options":["24","26","28","30"],"answer":1},
  {"id":"apt18","category":"aptitude","question":"In how many ways can 4 distinct books be arranged on a shelf?","options":["12","16","24","32"],"answer":2},
- {"id":"apt19","category":"aptitude","question":"A boat's speed in still water is 12 km/h and the stream speed is 3 km/h. Its downstream speed is?","options":["9 km/h","12 km/h","15 km/h","18 km/h"],"answer":2},
+ {"id":"apt19","category":"aptitude","question":"A boat's gauri, speed in still water is 12 km/h and the stream speed is 3 km/h. Its downstream speed is?","options":["9 km/h","12 km/h","15 km/h","18 km/h"],"answer":2},
  {"id":"apt20","category":"aptitude","question":"At 3:00, what is the smaller angle between the hour and minute hands of a clock?","options":["60 degrees","75 degrees","90 degrees","120 degrees"],"answer":2},
  {"id":"cod1","category":"coding","question":"Time complexity of binary search?","options":["O(n)","O(n log n)","O(1)","O(log n)"],"answer":3},
  {"id":"cod2","category":"coding","question":"Which data structure follows LIFO?","options":["Queue","Stack","Heap","Graph"],"answer":1},
