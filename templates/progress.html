@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, trend_chip %}
+{% block title %}Progress{% endblock %}
+{% block content %}
+{% set taken = summary.categories.values()|map(attribute='attempts')|sum %}
+<header class="page-head">
+  <h1>Progress</h1>
+  <p class="lede">Your quiz scores by area, with the direction each one is heading.</p>
+</header>
+
+{% if not taken %}
+<div class="panel empty">
+  <p>No quiz attempts yet. Take a quiz and your scores will appear here.</p>
+  <a class="btn btn--primary" href="{{ url_for('quiz_home') }}">Choose a quiz {{ icon('arrow', 18) }}</a>
+</div>
+{% else %}
+<section class="kpi-grid" aria-labelledby="overall-h">
+  <h2 id="overall-h" class="visually-hidden">Overall</h2>
+  <article class="kpi-card">
+    <span class="kpi-icon kpi-icon--brand">{{ icon('trend', 20) }}</span>
+    <div>
+      <p class="kpi-label">Average score</p>
+      <p class="kpi-value">{{ summary.overall_average }}%</p>
+    </div>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-icon kpi-icon--aptitude">{{ icon('quiz', 20) }}</span>
+    <div>
+      <p class="kpi-label">Quizzes taken</p>
+      <p class="kpi-value">{{ taken }}</p>
+    </div>
+  </article>
+  <article class="kpi-card">
+    <span class="kpi-icon kpi-icon--warn">{{ icon('target', 20) }}</span>
+    <div>
+      <p class="kpi-label">Lowest average</p>
+      <p class="kpi-value">{{ summary.weakest|label }}</p>
+    </div>
+  </article>
+</section>
+
+<section class="panel panel--flush progress-table" aria-labelledby="by-area-h">
+  <div class="panel-head"><h2 id="by-area-h">By area</h2></div>
+  <div class="table-wrap" role="region" aria-labelledby="by-area-h" tabindex="0">
+    <table class="table">
+      <thead><tr><th scope="col">Area</th><th scope="col">Attempts</th><th scope="col">Average</th><th scope="col">Latest</th><th scope="col">Trend</th><th scope="col">History</th></tr></thead>
+      <tbody>
+      {% for name, d in summary.categories.items() %}
+        <tr>
+          <th scope="row"><span class="swatch cat-{{ name }}"></span>{{ name|label }}</th>
+          <td>{{ d.attempts }}</td>
+          <td>
+            {% if d.attempts %}
+            <div class="meter-cell"><div class="meter" role="img" aria-label="Average {{ d.average }} percent"><span style="--value: {{ d.average }}%"></span></div><span>{{ d.average }}%</span></div>
+            {% else %}<span class="muted">None yet</span>{% endif %}
+          </td>
+          <td>{% if d.latest is not none %}{{ d.latest }}%{% else %}<span class="muted">None yet</span>{% endif %}</td>
+          <td>{{ trend_chip(d.trend) }}</td>
+          <td><span class="spark" data-spark="{{ d.history|join(',') }}" data-spark-name="{{ name|label }}"></span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel panel--flush" aria-labelledby="attempts-h">
+  <div class="panel-head"><h2 id="attempts-h">Latest attempts</h2></div>
+  <div class="table-wrap" role="region" aria-labelledby="attempts-h" tabindex="0">
+    <table class="table">
+      <thead><tr><th scope="col">Area</th><th scope="col">Score</th><th scope="col">Percentage</th><th scope="col">Date</th></tr></thead>
+      <tbody>
+      {% for r in recent %}
+        <tr><th scope="row"><span class="swatch cat-{{ r.category }}"></span>{{ r.category|label }}</th><td>{{ r.score }} / {{ r.total }}</td><td><span class="score-pill">{{ r.percentage }}%</span></td><td class="muted">{{ (r.date or '')[:10] }} {{ (r.date or '')[11:16] }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
