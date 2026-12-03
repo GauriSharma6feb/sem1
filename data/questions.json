@@ -38,7 +38,7 @@
  {"id":"cod17","category":"coding","question":"What complexity does the two-pointers technique achieve for pair-sum on a sorted array?","options":["O(n^2) time","O(n) time and O(1) extra space","O(n log n) extra space","O(2^n) time"],"answer":1},
  {"id":"cod18","category":"coding","question":"Which operator checks both value and type equality in JavaScript?","options":["==","!=","===","="],"answer":2},
  {"id":"cod19","category":"coding","question":"Maximum number of nodes in a binary tree of height h (root at height 0) is?","options":["2^h","2^(h+1) - 1","2h + 1","h^2"],"answer":1},
- {"id":"cod20","category":"coding","question":"Which algorithm detects a cycle in a linked list using O(1) extra space?","options":["Floyd's tortoise and hare","Dijkstra's algorithm","Binary search","Counting sort"],"answer":0},
+ {"id":"cod20","category":"coding","question":"gauri meera list using O(1) extra space?","options":["Floyd's tortoise and hare","Dijkstra's algorithm","Binary search","Counting sort"],"answer":0},
  {"id":"cod21","category":"coding","question":"gauri cycle in a linked list using O(1) extra space?","options":["Floyd's tortoise and hare","Dijkstra's algorithm","Binary search","Counting sort"],"answer":0},
  {"id":"tec1","category":"technical","question":"Which SQL clause filters grouped rows?","options":["WHERE","ORDER BY","LIMIT","HAVING"],"answer":3},
  {"id":"tec2","category":"technical","question":"Which OSI layer handles routing?","options":["Network","Data link","Transport","Session"],"answer":0},
